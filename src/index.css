@@ -73,6 +73,62 @@ h3,
     animation-play-state: paused;
 }
 
+/* Client partner logos seamless horizontal marquee */
+@keyframes client-marquee-scroll {
+    0% {
+        transform: translate3d(0, 0, 0);
+    }
+
+    100% {
+        transform: translate3d(-50%, 0, 0);
+    }
+}
+
+.animate-client-marquee {
+    display: flex;
+    width: max-content;
+    animation: client-marquee-scroll 46s linear infinite;
+    will-change: transform;
+}
+
+.client-marquee-wrap:hover .animate-client-marquee,
+.client-marquee-wrap:focus-within .animate-client-marquee {
+    animation-play-state: paused;
+}
+
+@keyframes map-beacon-pulse {
+    0% {
+        transform: scale(0.9);
+        opacity: 0.85;
+    }
+
+    70% {
+        transform: scale(2.15);
+        opacity: 0;
+    }
+
+    100% {
+        transform: scale(2.15);
+        opacity: 0;
+    }
+}
+
+.map-beacon-ring {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: map-beacon-pulse 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+@keyframes map-flow-dash {
+    to {
+        stroke-dashoffset: -36;
+    }
+}
+
+.map-flow-line {
+    animation: map-flow-dash 2.2s linear infinite;
+}
+
 /* Subtle custom cursor */
 @media (pointer: fine) {
     .has-custom-cursor,
@@ -97,7 +153,10 @@ h3,
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .animate-marquee {
+    .animate-marquee,
+    .animate-client-marquee,
+    .map-beacon-ring,
+    .map-flow-line {
         animation: none;
     }
 }

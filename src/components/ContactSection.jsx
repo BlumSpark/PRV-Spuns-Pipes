@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { CheckCircle2, Mail, MapPin, Phone, Send } from 'lucide-react';
+import { ArrowUpRight, CheckCircle2, Mail, MapPin, Phone, Send } from 'lucide-react';
 import { PRODUCTS, SITE_CONFIG } from '../data/siteData';
 import { assetUrl } from '../utils/assetUrl';
 
@@ -52,7 +52,7 @@ export function ContactSection() {
 
             <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-8">
                 <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
-                    {/* Left: Headline & Configurable Contact Placeholders */}
+                    {/* Left: Headline & Contact Information Cards */}
                     <div className="lg:col-span-5">
                         <span className="inline-flex items-center gap-2 rounded-full border border-[#E87524]/40 bg-[#E87524]/15 px-4 py-1.5 font-mono text-xs font-bold uppercase tracking-widest text-[#E87524]">
                             Project Enquiry
@@ -65,43 +65,71 @@ export function ContactSection() {
                             project? Connect with PRV Spun Pipe.
                         </p>
 
-                        <div className="mt-8 space-y-4">
-                            <div className="flex items-start gap-4 rounded-2xl border border-white/10 bg-[#111111]/80 p-5">
-                                <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-[#E87524]" />
-                                <div>
-                                    <div className="font-mono text-xs font-bold uppercase tracking-wider text-[#E87524]">
+                        <div className="mt-8 grid grid-cols-1 gap-4">
+                            {/* Service Region & Plant Office */}
+                            <div className="group relative flex min-h-[108px] items-center gap-4 overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br from-[#16171a] to-[#101113] p-5 shadow-lg transition-all duration-300 hover:-translate-y-0.5 hover:border-[#E87524]/55 hover:shadow-[0_14px_34px_-12px_rgba(232,117,36,0.28)] sm:p-6">
+                                <span
+                                    aria-hidden="true"
+                                    className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#E87524]/70 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+                                />
+                                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-[#E87524]/30 bg-[#E87524]/12 text-[#E87524] transition-all duration-300 group-hover:bg-[#E87524] group-hover:text-white">
+                                    <MapPin className="h-5 w-5" />
+                                </div>
+                                <div className="min-w-0 flex-1">
+                                    <div className="font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-[#E87524]">
                                         Service Region &amp; Plant Office
                                     </div>
-                                    <div className="mt-1 text-sm font-semibold text-white">
+                                    <div className="mt-1.5 text-sm font-semibold leading-snug text-white sm:text-[15px]">
                                         {SITE_CONFIG.contact.regionLabel}
                                     </div>
-                                    <div className="mt-0.5 text-xs text-[#A6A6A6]">{SITE_CONFIG.contact.address}</div>
                                 </div>
                             </div>
 
-                            <div className="flex items-start gap-4 rounded-2xl border border-white/10 bg-[#111111]/80 p-5">
-                                <Phone className="mt-0.5 h-5 w-5 shrink-0 text-[#E87524]" />
-                                <div>
-                                    <div className="font-mono text-xs font-bold uppercase tracking-wider text-[#E87524]">
+                            {/* Phone */}
+                            <a
+                                href={`tel:${SITE_CONFIG.contact.phone.replace(/\s+/g, '')}`}
+                                className="group relative flex min-h-[108px] items-center gap-4 overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br from-[#16171a] to-[#101113] p-5 shadow-lg transition-all duration-300 hover:-translate-y-0.5 hover:border-[#E87524]/55 hover:shadow-[0_14px_34px_-12px_rgba(232,117,36,0.28)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E87524] sm:p-6"
+                            >
+                                <span
+                                    aria-hidden="true"
+                                    className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#E87524]/70 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+                                />
+                                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-[#E87524]/30 bg-[#E87524]/12 text-[#E87524] transition-all duration-300 group-hover:bg-[#E87524] group-hover:text-white">
+                                    <Phone className="h-5 w-5" />
+                                </div>
+                                <div className="min-w-0 flex-1">
+                                    <div className="font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-[#E87524]">
                                         Phone
                                     </div>
-                                    <div className="mt-1 text-sm font-medium text-[#d4d4d4]">
+                                    <div className="mt-1.5 font-display text-lg font-bold tracking-wide text-white transition-colors group-hover:text-[#ff9c52] sm:text-xl">
                                         {SITE_CONFIG.contact.phone}
                                     </div>
                                 </div>
-                            </div>
+                                <ArrowUpRight className="h-4 w-4 shrink-0 text-white/35 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#E87524]" />
+                            </a>
 
-                            <div className="flex items-start gap-4 rounded-2xl border border-white/10 bg-[#111111]/80 p-5">
-                                <Mail className="mt-0.5 h-5 w-5 shrink-0 text-[#E87524]" />
-                                <div>
-                                    <div className="font-mono text-xs font-bold uppercase tracking-wider text-[#E87524]">
+                            {/* Email */}
+                            <a
+                                href={`mailto:${SITE_CONFIG.contact.email}`}
+                                className="group relative flex min-h-[108px] items-center gap-4 overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br from-[#16171a] to-[#101113] p-5 shadow-lg transition-all duration-300 hover:-translate-y-0.5 hover:border-[#E87524]/55 hover:shadow-[0_14px_34px_-12px_rgba(232,117,36,0.28)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E87524] sm:p-6"
+                            >
+                                <span
+                                    aria-hidden="true"
+                                    className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#E87524]/70 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+                                />
+                                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-[#E87524]/30 bg-[#E87524]/12 text-[#E87524] transition-all duration-300 group-hover:bg-[#E87524] group-hover:text-white">
+                                    <Mail className="h-5 w-5" />
+                                </div>
+                                <div className="min-w-0 flex-1">
+                                    <div className="font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-[#E87524]">
                                         Email
                                     </div>
-                                    <div className="mt-1 text-sm font-medium text-[#d4d4d4]">
+                                    <div className="mt-1.5 break-all font-display text-base font-bold text-white transition-colors group-hover:text-[#ff9c52] sm:text-lg">
                                         {SITE_CONFIG.contact.email}
                                     </div>
                                 </div>
-                            </div>
+                                <ArrowUpRight className="h-4 w-4 shrink-0 text-white/35 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#E87524]" />
+                            </a>
                         </div>
                     </div>
 

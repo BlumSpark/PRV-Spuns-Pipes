@@ -1,67 +1,17 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { Award, CheckCircle2, FileCheck2, MapPin } from 'lucide-react';
-import { QUALITY_HIGHLIGHTS, SITE_CONFIG, STATS, WHY_CHOOSE_PRV } from '../data/siteData';
+import { Award, CheckCircle2, FileCheck2 } from 'lucide-react';
+import { QUALITY_HIGHLIGHTS, STATS, WHY_CHOOSE_PRV } from '../data/siteData';
 import { assetUrl } from '../utils/assetUrl';
+import { SouthIndiaMap } from './SouthIndiaMap';
 
 gsap.registerPlugin(ScrollTrigger);
 
-const STATES = [
-    {
-        name: 'Tamil Nadu',
-        code: 'TN',
-        cx: 170,
-        cy: 274,
-        note: 'Civil construction, NHAI highways, PWD drainage, SIDCO & SIPCOT industrial parks.',
-    },
-    {
-        name: 'Andhra Pradesh',
-        code: 'AP',
-        cx: 215,
-        cy: 118,
-        note: 'Expressways, coastal logistics corridors, ports, and major trunk drainage projects.',
-    },
-    {
-        name: 'Kerala',
-        code: 'KL',
-        cx: 102,
-        cy: 256,
-        note: 'High-rainfall stormwater culverts, municipal drainage, and highway upgrades.',
-    },
-    {
-        name: 'Karnataka',
-        code: 'KA',
-        cx: 115,
-        cy: 118,
-        note: 'Industrial estates, real estate townships, logistics hubs, and civic infrastructure.',
-    },
-];
-
 export function QualityStatsSection({ reducedMotion }) {
     const sectionRef = useRef(null);
-    const footprintRef = useRef(null);
-    const footprintVideoRef = useRef(null);
     const pipeRowARef = useRef(null);
     const pipeRowBRef = useRef(null);
-    const [footprintVideoFailed, setFootprintVideoFailed] = useState(false);
-    const [activeState, setActiveState] = useState(0);
-
-    useEffect(() => {
-        if (footprintVideoRef.current) {
-            footprintVideoRef.current.play().catch(() => {
-                // Silent autoplay fallback
-            });
-        }
-    }, []);
-
-    useEffect(() => {
-        if (reducedMotion) return;
-        const timer = setInterval(() => {
-            setActiveState((prev) => (prev + 1) % STATES.length);
-        }, 3200);
-        return () => clearInterval(timer);
-    }, [reducedMotion]);
 
     useEffect(() => {
         if (reducedMotion) {
@@ -95,24 +45,6 @@ export function QualityStatsSection({ reducedMotion }) {
                         scrub: true,
                     },
                 });
-            }
-
-            if (footprintVideoRef.current && footprintRef.current) {
-                gsap.fromTo(
-                    footprintVideoRef.current,
-                    { scale: 1.08, yPercent: -3 },
-                    {
-                        scale: 1.0,
-                        yPercent: 3,
-                        ease: 'none',
-                        scrollTrigger: {
-                            trigger: footprintRef.current,
-                            start: 'top bottom',
-                            end: 'bottom top',
-                            scrub: true,
-                        },
-                    }
-                );
             }
 
             gsap.fromTo(
@@ -360,180 +292,8 @@ export function QualityStatsSection({ reducedMotion }) {
                     </div>
                 </div>
 
-                {/* Interactive 4-State Service Footprint with Full-Section Transport Video Background */}
-                <div
-                    ref={footprintRef}
-                    className="relative mt-16 overflow-hidden rounded-3xl border border-white/15 bg-[#16181c] p-6 shadow-2xl sm:p-10"
-                >
-                    {/* Full-section highway & RCC pipe transportation video background */}
-                    <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
-                        {!footprintVideoFailed ? (
-                            <video
-                                ref={footprintVideoRef}
-                                src={SITE_CONFIG.logisticsVideoSrc}
-                                poster={assetUrl('assets/images/infra-highway.jpg')}
-                                autoPlay
-                                muted
-                                loop
-                                playsInline
-                                preload="metadata"
-                                onError={() => setFootprintVideoFailed(true)}
-                                className="h-full w-full object-cover"
-                            />
-                        ) : (
-                            <img
-                                src={assetUrl('assets/images/infra-highway.jpg')}
-                                alt=""
-                                className="h-full w-full object-cover"
-                            />
-                        )}
-                        <div className="absolute inset-0 bg-gradient-to-r from-[#111111]/86 via-[#111111]/72 to-[#111111]/64" />
-                    </div>
-
-                    <div className="relative z-10 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">
-                        <div className="lg:col-span-5">
-                            <div className="inline-flex items-center gap-2 rounded-full border border-[#E87524]/40 bg-[#111111]/70 px-3.5 py-1.5 font-mono text-xs font-bold uppercase tracking-widest text-[#E87524] backdrop-blur-sm">
-                                <MapPin className="h-4 w-4" />
-                                Regional Infrastructure Footprint
-                            </div>
-                            <h4 className="mt-3 font-display text-2xl font-extrabold uppercase text-white drop-shadow sm:text-3xl">
-                                Serving 4 South Indian States
-                            </h4>
-                            <p className="mt-2 text-sm leading-relaxed text-[#e0e0e0]">
-                                Tamil Nadu · Andhra Pradesh · Kerala · Karnataka — Select a state to inspect regional
-                                supply coverage across civil, NHAI, and PWD infrastructure projects.
-                            </p>
-
-                            <div className="mt-5 grid grid-cols-2 gap-3">
-                                {STATES.map((st, idx) => (
-                                    <button
-                                        key={st.name}
-                                        type="button"
-                                        onClick={() => setActiveState(idx)}
-                                        className={`flex items-center justify-between rounded-2xl border px-4 py-3 text-left text-sm font-bold backdrop-blur-md transition-all ${
-                                            activeState === idx
-                                                ? 'border-[#E87524] bg-[#E87524]/25 text-white shadow-lg'
-                                                : 'border-white/15 bg-[#111111]/75 text-[#d4d4d4] hover:border-white/35 hover:text-white'
-                                        }`}
-                                    >
-                                        <span>{st.name}</span>
-                                        <span
-                                            className={`font-mono text-[10px] ${
-                                                activeState === idx ? 'text-[#E87524]' : 'text-white/55'
-                                            }`}
-                                        >
-                                            0{idx + 1}
-                                        </span>
-                                    </button>
-                                ))}
-                            </div>
-                        </div>
-
-                        <div className="lg:col-span-7">
-                            <div className="flex flex-col items-center justify-between gap-6 rounded-2xl border border-white/15 bg-[#111111]/78 p-6 shadow-xl backdrop-blur-md sm:flex-row">
-                                <svg
-                                    className="h-60 w-52 shrink-0"
-                                    viewBox="40 20 270 380"
-                                    role="img"
-                                    aria-label="Supply corridor across Tamil Nadu, Andhra Pradesh, Kerala and Karnataka"
-                                >
-                                    <path
-                                        onClick={() => setActiveState(3)}
-                                        className="cursor-pointer transition-all duration-300"
-                                        fill={activeState === 3 ? '#E87524' : '#3a3a3a'}
-                                        fillOpacity={activeState === 3 ? 0.85 : 0.45}
-                                        stroke="#ffffff"
-                                        strokeOpacity="0.55"
-                                        strokeWidth="2"
-                                        d="M60 60L120 40L175 70L170 140L150 190L105 210L85 170L70 110Z"
-                                    />
-                                    <path
-                                        onClick={() => setActiveState(1)}
-                                        className="cursor-pointer transition-all duration-300"
-                                        fill={activeState === 1 ? '#E87524' : '#3a3a3a'}
-                                        fillOpacity={activeState === 1 ? 0.85 : 0.45}
-                                        stroke="#ffffff"
-                                        strokeOpacity="0.55"
-                                        strokeWidth="2"
-                                        d="M175 70L235 50L290 90L260 160L215 200L175 205L150 190L170 140Z"
-                                    />
-                                    <path
-                                        onClick={() => setActiveState(0)}
-                                        className="cursor-pointer transition-all duration-300"
-                                        fill={activeState === 0 ? '#E87524' : '#3a3a3a'}
-                                        fillOpacity={activeState === 0 ? 0.85 : 0.45}
-                                        stroke="#ffffff"
-                                        strokeOpacity="0.55"
-                                        strokeWidth="2"
-                                        d="M150 190L175 205L215 200L235 230L215 300L175 380L140 330L120 280L115 225L105 210Z"
-                                    />
-                                    <path
-                                        onClick={() => setActiveState(2)}
-                                        className="cursor-pointer transition-all duration-300"
-                                        fill={activeState === 2 ? '#E87524' : '#3a3a3a'}
-                                        fillOpacity={activeState === 2 ? 0.85 : 0.45}
-                                        stroke="#ffffff"
-                                        strokeOpacity="0.55"
-                                        strokeWidth="2"
-                                        d="M85 185L105 210L115 225L120 280L140 330L118 300L92 250L78 205Z"
-                                    />
-
-                                    <path
-                                        d="M170 274 Q205 196 215 118 Q155 188 102 256 Q102 185 115 118"
-                                        fill="none"
-                                        stroke="#E87524"
-                                        strokeWidth="3"
-                                        strokeDasharray="7 6"
-                                        strokeLinecap="round"
-                                    />
-                                    {!reducedMotion && (
-                                        <circle r="6" fill="#E87524" stroke="#ffffff" strokeWidth="2">
-                                            <animateMotion
-                                                dur="6s"
-                                                repeatCount="indefinite"
-                                                path="M170 274 Q205 196 215 118 Q155 188 102 256 Q102 185 115 118"
-                                            />
-                                        </circle>
-                                    )}
-
-                                    {STATES.map((st, idx) => (
-                                        <g key={st.code} onClick={() => setActiveState(idx)} className="cursor-pointer">
-                                            <circle
-                                                cx={st.cx}
-                                                cy={st.cy}
-                                                r={activeState === idx ? 8 : 5}
-                                                fill={activeState === idx ? '#E87524' : '#ffffff'}
-                                                stroke="#111111"
-                                                strokeWidth="2"
-                                            />
-                                            <text
-                                                x={st.cx - 12}
-                                                y={st.cy - 12}
-                                                fill="#ffffff"
-                                                fontSize="11"
-                                                fontWeight="800"
-                                            >
-                                                0{idx + 1}·{st.code}
-                                            </text>
-                                        </g>
-                                    ))}
-                                </svg>
-
-                                <div className="flex-1">
-                                    <div className="font-mono text-xs font-bold uppercase tracking-widest text-[#E87524]">
-                                        0{activeState + 1} · Supply Region
-                                    </div>
-                                    <h5 className="mt-1 font-display text-2xl font-extrabold text-white">
-                                        {STATES[activeState].name}
-                                    </h5>
-                                    <p className="mt-3 text-sm leading-relaxed text-[#d4d4d4]">
-                                        {STATES[activeState].note}
-                                    </p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+                {/* Interactive 4-State Service Footprint — 3D South India Map */}
+                <SouthIndiaMap reducedMotion={reducedMotion} />
             </div>
         </section>
     );

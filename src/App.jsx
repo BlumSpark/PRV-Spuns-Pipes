@@ -19,6 +19,7 @@ import { ProjectsSection } from './components/ProjectsSection';
 import { ManufacturingSection } from './components/ManufacturingSection';
 import { LogisticsSection } from './components/LogisticsSection';
 import { QualityStatsSection } from './components/QualityStatsSection';
+import { ClientLogosMarquee } from './components/ClientLogosMarquee';
 import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
 import { assetUrl } from './utils/assetUrl';
@@ -243,6 +244,9 @@ export default function App() {
 
                 {/* SECTION 9: QUALITY, BUREAU VERITAS & WHY CHOOSE PRV */}
                 <QualityStatsSection reducedMotion={reducedMotion} />
+
+                {/* SECTION 9B: CLIENT & PROJECT PARTNERS LOGO MARQUEE */}
+                <ClientLogosMarquee reducedMotion={reducedMotion} />
 
                 {/* SECTION 10: CONTACT & ENQUIRY */}
                 <ContactSection />
